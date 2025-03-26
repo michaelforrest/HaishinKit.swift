@@ -261,6 +261,7 @@ extension IOVideoUnit: Running {
         #if os(iOS)
         codec.passthrough = captures[0]?.preferredVideoStabilizationMode == .off
         #endif
+        codec.passthrough = true // HACK to make it work on Mac Catalyst with frames starting from CMTime.zero
         codec.startRunning()
     }
 
