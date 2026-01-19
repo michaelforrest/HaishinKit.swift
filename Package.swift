@@ -36,7 +36,12 @@ let package = Package(
                     "RTMP",
                     "Screen",
                     "Util"
-                ]),
+                ],
+                swiftSettings: [
+                    .unsafeFlags(["-Onone"], .when(configuration: .release))
+                ]
+               ),
+        
         .target(name: "SRTHaishinKit",
                 dependencies: [
                     "libsrt",
